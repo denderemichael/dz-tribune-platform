@@ -10,7 +10,11 @@ export async function GET() {
     const supabase = await getSupabaseServerClient()
 
     // Check cache first
-    const { data: cachedWeather } = await supabase.from("weather_cache").select("*").eq("location", LOCATION).single()
+    const { data: cachedWeather } = await supabase
+      .from("weather_cache")
+      .select("*")
+      .eq("location", LOCATION)
+      .maybeSingle()
 
     // If cache exists and is not expired, return cached data
     if (cachedWeather && new Date(cachedWeather.expires_at) > new Date()) {
