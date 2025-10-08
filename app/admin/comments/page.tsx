@@ -17,7 +17,7 @@ async function getComments() {
     .order("created_at", { ascending: false })
 
   if (error) {
-    console.error("[v0] Error fetching comments:", error)
+    console.error(" Error fetching comments:", error)
     return []
   }
 
